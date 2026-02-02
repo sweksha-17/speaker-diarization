@@ -10,10 +10,6 @@ class VAD:
         self.vad = webrtcvad.Vad(aggressiveness)
         self.frame_size = int(sample_rate * frame_ms / 1000)
 
-    def _frame_generator(self, audio):
-        for i in range(0, len(audio) - self.frame_size + 1, self.frame_size):
-            yield audio[i:i + self.frame_size]
-
     def get_speech_regions(self, wav_path, min_speech_duration_ms=200, min_silence_duration_ms=500):
         audio, sr = sf.read(wav_path)
         if sr != self.sample_rate:
@@ -26,12 +22,10 @@ class VAD:
         # Convert float to int16 for webrtcvad
         audio_int16 = (audio * 32768).astype(np.int16)
         
-        frame_size = int(self.sample_rate * self.frame_ms / 1000)
-        
         # 1. Raw Detection
         speech_flags = []
-        for i in range(0, len(audio_int16) - frame_size, frame_size):
-            chunk = audio_int16[i:i+frame_size]
+        for i in range(0, len(audio_int16) - self.frame_size, self.frame_size):
+            chunk = audio_int16[i:i+self.frame_size]
             is_speech = self.vad.is_speech(chunk.tobytes(), self.sample_rate)
             speech_flags.append(is_speech)
 

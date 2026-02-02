@@ -3,7 +3,7 @@ from src.vad import VAD
 from src.segmenter import Segmenter
 from src.embeddings import Embedder
 from src.cluster import SpeakerClustering
-from src.diarization import build_timeline
+from src.build_timeline import build_timeline
 
 
 wav_path = sys.argv[1]
@@ -36,3 +36,11 @@ for d in diarization[:10]:
     print(d)
 
 print("Total diarized segments:", len(diarization))
+
+from pathlib import Path
+from src.rttm import write_rttm
+
+out_dir = Path("outputs")
+rttm_path = write_rttm(diarization, wav_path, output_dir=out_dir)
+print("RTTM written:", rttm_path)
+

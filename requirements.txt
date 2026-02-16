@@ -1,0 +1,23 @@
+# Core numerics
+numpy==2.2.6
+scipy==1.15.3
+
+# Audio I/O
+soundfile==0.13.1
+
+# VAD
+webrtcvad==2.0.10
+
+# Speaker embeddings
+Resemblyzer==0.1.4
+
+# Clustering
+hdbscan==0.8.41
+scikit-learn==1.7.2
+
+# DER evaluation
+pyannote-core==6.0.1
+pyannote-metrics==4.0.0
+pyannote-database==6.1.1
+
+

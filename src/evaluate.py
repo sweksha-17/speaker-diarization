@@ -45,7 +45,26 @@ def main(ref_dir, hyp_dir):
 
 if __name__ == "__main__":
     import sys
+
     if len(sys.argv) != 3:
-        print("Usage: py src\\evaluation.py <ref_dir> <hyp_dir>")
+        print("Usage: py src\\evaluate.py <ref_path> <hyp_path>")
+        print("  - If paths are folders: evaluates all .rttm in ref folder")
+        print("  - If paths are files  : evaluates that single pair")
         raise SystemExit(2)
-    main(sys.argv[1], sys.argv[2])
+
+    ref_path = sys.argv[1]
+    hyp_path = sys.argv[2]
+
+    # ✅ single-file mode
+    if os.path.isfile(ref_path) and os.path.isfile(hyp_path):
+        metric = DiarizationErrorRate()
+        ref = load_rttm(ref_path)
+        hyp = load_rttm(hyp_path)
+        der = metric(ref, hyp)
+        fid = os.path.splitext(os.path.basename(ref_path))[0]
+        print(f"{fid}: DER = {der:.2%}")
+        raise SystemExit(0)
+
+    # ✅ folder mode (your existing behavior)
+    main(ref_path, hyp_path)
+

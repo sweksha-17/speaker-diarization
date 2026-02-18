@@ -8,7 +8,7 @@ from src.embeddings import Embedder
 from src.cluster import SpeakerClustering
 from src.build_timeline import build_timeline
 
-from visualize_diarization import DiarizationPlayer
+from src.visualize_diarization import DiarizationPlayer
 
 
 class PipelineWorker(QThread):

@@ -34,17 +34,17 @@ class TimelineBar(QWidget):
 
     def speaker_color(self, speaker_id: int) -> QColor:
         palette = [
-            QColor("#2E86AB"),  # 0
-            QColor("#F6AE2D"),  # 1
-            QColor("#5E9C76"),  # 2
-            QColor("#B565A7"),  # 3
-            QColor("#E84855"),  # 4
-            QColor("#3B1F2B"),  # 5
-            QColor("#F08A5D"),  # 6
-            QColor("#6A0572"),  # 7
-            QColor("#AB83A1"),  # 8
-            QColor("#F9844A"),  # 9
-            QColor("#2A9D8F"),  # 10
+            QColor("#2E86AB"),  
+            QColor("#F6AE2D"),  
+            QColor("#5E9C76"),  
+            QColor("#B565A7"),  
+            QColor("#E84855"),  
+            QColor("#3B1F2B"),  
+            QColor("#F08A5D"),  
+            QColor("#6A0572"),  
+            QColor("#AB83A1"),  
+            QColor("#F9844A"),  
+            QColor("#2A9D8F"),  
             ]
         return palette[speaker_id % len(palette)]
 

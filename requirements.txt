@@ -20,4 +20,8 @@ pyannote-core==6.0.1
 pyannote-metrics==4.0.0
 pyannote-database==6.1.1
 
+# UI
+PySide6==6.9.0
+
+
 

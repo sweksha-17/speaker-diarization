@@ -55,7 +55,7 @@ if __name__ == "__main__":
     ref_path = sys.argv[1]
     hyp_path = sys.argv[2]
 
-    # ✅ single-file mode
+    #single-file mode
     if os.path.isfile(ref_path) and os.path.isfile(hyp_path):
         metric = DiarizationErrorRate()
         ref = load_rttm(ref_path)
@@ -65,6 +65,6 @@ if __name__ == "__main__":
         print(f"{fid}: DER = {der:.2%}")
         raise SystemExit(0)
 
-    # ✅ folder mode (your existing behavior)
+    #folder mode (your existing behavior)
     main(ref_path, hyp_path)
 

@@ -3,6 +3,7 @@
 # -----------------------------
 diarization_env/
 venv/
+.venv/
 
 # -----------------------------
 # Python cache
@@ -10,6 +11,8 @@ venv/
 __pycache__/
 *.pyc
 *.pyo
+*.pyd
+.pytest_cache/
 
 # -----------------------------
 # Outputs
@@ -40,10 +43,13 @@ audio/
 embeddings/
 
 # -----------------------------
-# Executables / binaries
+# Compiled / binaries
 # -----------------------------
 *.exe
 *.dll
+*.so
+*.lib
+*.exp
 
 # -----------------------------
 # VS Code
@@ -51,6 +57,9 @@ embeddings/
 .vscode/
 
 # -----------------------------
-# Misc
+# Coverage / misc
 # -----------------------------
+.coverage
+htmlcov/
 .DS_Store
+Thumbs.db

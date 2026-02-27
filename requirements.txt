@@ -1,5 +1,5 @@
 # Core numerics
-numpy==2.2.6
+numpy==1.26.4
 scipy==1.15.3
 
 # Audio I/O
@@ -9,7 +9,9 @@ soundfile==0.13.1
 webrtcvad==2.0.10
 
 # Speaker embeddings
-Resemblyzer==0.1.4
+resemblyzer==0.1.4
+torch==2.2.2
+torchaudio==2.2.2
 
 # Clustering
 hdbscan==0.8.41
@@ -22,6 +24,3 @@ pyannote-database==6.1.1
 
 # UI
 PySide6==6.9.0
-
-
-
